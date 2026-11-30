@@ -12,7 +12,7 @@ Understanding pedestrian density and movement bottlenecks in multi-level commerc
 * **Ground-Plane Foot Projection:** Maps each bounding box's bottom-center coordinate $\left(\frac{x_1 + x_2}{2},\; y_2\right)$ onto a `float32` accumulation canvas (`BLOB_RADIUS = 40`, `HEAT_INTENSITY = 15`).
 * **Temporal Decay:** Applies exponential decay (`DECAY_RATE = 0.98`) on every frame so the heatmap emphasizes active movement trails and recent dwell zones rather than saturating into static noise.
 * **Live Video Overlay:** Blends a `COLORMAP_JET` heatmap over the original frame (40% heatmap / 60% video), overlays YOLO bounding boxes, and renders a live `Humans: <count>` counter.
-* **Structured Telemetry:** Exports frame-by-frame timestamps and occupancy counts to CSV alongside a final accumulated heatmap snapshot.
+* **Structured Telemetry:** Exports frame-by-frame timestamps and occupancy counts to CSV alongside accumulated heatmap snapshots.
 
 ## Repository Structure
 
@@ -21,6 +21,8 @@ crowd-heatmap-yolo11/
 ├── data/
 │   └── .gitkeep                 # Local input videos (excluded from Git)
 ├── outputs/
+│   ├── demo.gif                 # 5-second annotated detection & heatmap preview
+│   ├── heatmap_overlay.jpg      # Final heatmap blended onto atrium background
 │   ├── final_heatmap2.png       # Run 1 accumulated heatmap
 │   ├── final_heatmap2 (1).png   # Run 2 accumulated heatmap
 │   ├── final_heatmap2 (2).png   # Run 3 accumulated heatmap
@@ -92,13 +94,18 @@ frame,timestamp,human_count
 4,0.07,22
 ```
 
-### Accumulated Foot-Traffic Heatmaps
+### Visual Results
 
+#### Live Detection & Decaying Trail Preview
+![Tracking and Heatmap Demo](outputs/demo.gif)
+
+#### Spatial Foot-Traffic Overlay
+![Atrium Foot-Traffic Heatmap Overlay](outputs/heatmap_overlay.jpg)
+
+#### Raw Accumulated Heatmap
 ![Final Foot-Traffic Heatmap](outputs/final_heatmap2%20(2).png)
 
-![Hotspot Comparison Run 1](outputs/final_heatmap2.png)
-
-*Hotspots (red/yellow) correspond to active pedestrian clusters and steady movement corridors across the lower atrium floor, escalator approach, and upper mezzanine railing. Sample detection and heatmap overlay video (`output_heatmap2.mp4`) is excluded from version control due to 4K file size limits.*
+*Hotspots (red/yellow) correspond to active pedestrian clusters and steady movement corridors across the lower atrium floor, escalator approach, and upper mezzanine railing.*
 
 ## License
 
