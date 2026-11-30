@@ -12,7 +12,7 @@ Understanding pedestrian density and movement bottlenecks in multi-level commerc
 * **Ground-Plane Foot Projection:** Maps each bounding box's bottom-center coordinate $\left(\frac{x_1 + x_2}{2},\; y_2\right)$ onto a `float32` accumulation canvas (`BLOB_RADIUS = 40`, `HEAT_INTENSITY = 15`).
 * **Temporal Decay:** Applies exponential decay (`DECAY_RATE = 0.98`) on every frame so the heatmap emphasizes active movement trails and recent dwell zones rather than saturating into static noise.
 * **Live Video Overlay:** Blends a `COLORMAP_JET` heatmap over the original frame (40% heatmap / 60% video), overlays YOLO bounding boxes, and renders a live `Humans: <count>` counter.
-* **Structured Telemetry:** Exports frame-by-frame timestamps and occupancy counts to CSV alongside accumulated heatmap snapshots.
+* **Structured Telemetry:** Exports frame-by-frame timestamps and occupancy counts to CSV alongside accumulated heatmap visuals.
 
 ## Repository Structure
 
@@ -23,9 +23,6 @@ crowd-heatmap-yolo11/
 ├── outputs/
 │   ├── demo.gif                 # 5-second annotated detection & heatmap preview
 │   ├── heatmap_overlay.jpg      # Final heatmap blended onto atrium background
-│   ├── final_heatmap2.png       # Run 1 accumulated heatmap
-│   ├── final_heatmap2 (1).png   # Run 2 accumulated heatmap
-│   ├── final_heatmap2 (2).png   # Run 3 accumulated heatmap
 │   └── human_count_log2.csv     # Frame-level occupancy log
 ├── src/
 │   └── heatmap_tracker.py       # Main inference and visualization pipeline
@@ -101,9 +98,6 @@ frame,timestamp,human_count
 
 #### Spatial Foot-Traffic Overlay
 ![Atrium Foot-Traffic Heatmap Overlay](outputs/heatmap_overlay.jpg)
-
-#### Raw Accumulated Heatmap
-![Final Foot-Traffic Heatmap](outputs/final_heatmap2%20(2).png)
 
 *Hotspots (red/yellow) correspond to active pedestrian clusters and steady movement corridors across the lower atrium floor, escalator approach, and upper mezzanine railing.*
 
