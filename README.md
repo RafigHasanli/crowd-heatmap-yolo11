@@ -1,4 +1,4 @@
-# Crowd Flow & Foot-Traffic Heatmap Analytics (YOLO11x)
+﻿# Crowd Flow & Foot-Traffic Heatmap Analytics (YOLO11x)
 
 Real-time pedestrian detection, per-frame crowd counting, and decaying spatial foot-traffic heatmap generation on 4K indoor surveillance footage using Ultralytics YOLO11x and OpenCV.
 
@@ -21,8 +21,10 @@ crowd-heatmap-yolo11/
 ├── data/
 │   └── .gitkeep                 # Local input videos (excluded from Git)
 ├── outputs/
-│   ├── final_heatmap.png        # Final accumulated foot-traffic heatmap
-│   └── human_count_log.csv      # Frame-level occupancy log
+│   ├── final_heatmap2.png       # Run 1 accumulated heatmap
+│   ├── final_heatmap2 (1).png   # Run 2 accumulated heatmap
+│   ├── final_heatmap2 (2).png   # Run 3 accumulated heatmap
+│   └── human_count_log2.csv     # Frame-level occupancy log
 ├── src/
 │   └── heatmap_tracker.py       # Main inference and visualization pipeline
 ├── .gitignore
@@ -37,7 +39,7 @@ crowd-heatmap-yolo11/
 * NVIDIA GPU with CUDA recommended for 4K inference with `yolo11x.pt` (CPU is supported but significantly slower)
 
 ```powershell
-git clone https://github.com/RafigHasanli/crowd-heatmap-yolo11.git
+git clone [https://github.com/RafigHasanli/crowd-heatmap-yolo11.git](https://github.com/RafigHasanli/crowd-heatmap-yolo11.git)
 cd crowd-heatmap-yolo11
 
 python -m venv .venv
@@ -67,7 +69,7 @@ python src\heatmap_tracker.py
 * **Resolution & Frame Rate:** `3840 × 2160` (4K UHD) at `59.94 FPS`
 * **Duration:** `40.31 seconds` (`2,417` frames)
 
-### Occupancy Metrics (`outputs/human_count_log.csv`)
+### Occupancy Metrics (`outputs/human_count_log2.csv`)
 
 | Metric | Value |
 | :--- | :--- |
@@ -90,11 +92,13 @@ frame,timestamp,human_count
 4,0.07,22
 ```
 
-### Accumulated Foot-Traffic Heatmap
+### Accumulated Foot-Traffic Heatmaps
 
-![Final Foot-Traffic Heatmap](outputs/final_heatmap.png)
+![Final Foot-Traffic Heatmap](outputs/final_heatmap2%20(2).png)
 
-*Hotspots (red/yellow) correspond to active pedestrian clusters and steady movement corridors across the lower atrium floor, escalator approach, and upper mezzanine railing.*
+![Hotspot Comparison Run 1](outputs/final_heatmap2.png)
+
+*Hotspots (red/yellow) correspond to active pedestrian clusters and steady movement corridors across the lower atrium floor, escalator approach, and upper mezzanine railing. Sample detection and heatmap overlay video (`output_heatmap2.mp4`) is excluded from version control due to 4K file size limits.*
 
 ## License
 
